@@ -6,6 +6,8 @@ var Standard_deck:=[
 	"S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "S10", "S11", "S12", "S13"
 ]
 var deck:=[]
+var removed_cards:=[]
+
 """
 var deck:=[
 	"D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "D10", "D11", "D12", "D13",
@@ -15,7 +17,7 @@ var deck:=[
 ]
 """
 
-var removed_cards:=[]
+
 var players:={
 	"dealer":{
 		"money":100,
@@ -45,6 +47,7 @@ func _ready() -> void:
 	print(deck)
 	$Button.disabled=true
 # Called every frame. 'delta' is the elapsed time since the previous frame.
+@warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
 	if newRound:
 		shuffle_deck(deck,6)
@@ -89,6 +92,7 @@ func _on_button_pressed() -> void:
 	%myhand.text="Card sum: ?"
 	%dealerhand.text="Card sum: ?"
 	$Button.disabled=true
+	
 func betting_phase(player:String, amount:int):
 	players[player]["bet"]=amount
 	players[player]["money"]-=amount
@@ -177,23 +181,19 @@ func sum_of_hand(player:String):
 	return sum_array(cardlist)
 	
 func draw_cards():
-	#var card_index= randi() % deck.size()
-	#var card =deck[card_index]
-	#deck.remove_at(card_index)
 	var card =deck[0]
 	removed_cards.append(deck[0])
 	deck.remove_at(0)
 	return card 
 
 func all_stand():
-	
 	var all_stand = true
 	for player_key in players.keys():
 		if (!players[player_key]["stand"] and player_key!="dealer") :
 			all_stand = false
 	return all_stand
-func all_busted():
 	
+func all_busted():
 	var all_busted = true
 	for player_key in players.keys():
 		if (!players[player_key]["busted"] and player_key!="dealer") :
@@ -205,6 +205,7 @@ func shuffle_deck(deck:Array,cut:int):
 		deck.append_array(removed_cards)
 		removed_cards.clear()
 	deck.shuffle()
+	
 func playing_deck(number_of_decks:int):
 	for i in range(number_of_decks):
 		deck.append_array(Standard_deck)
